@@ -282,7 +282,7 @@ $tabs = [
       <?php if ($u['role'] === 'superadmin'): ?>
         <div class="field" style="min-width:260px"><label>SKPD</label><select name="skpd" onchange="this.form.unit && (this.form.unit.value='');this.form.submit()">
           <option value="0">— Seluruh SKPD (semua unit) —</option>
-          <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $skpdF ? 'selected' : '' ?>><?= e(($s['kode'] !== null && $s['kode'] !== '' ? $s['kode'] . ' - ' : '') . $s['nama']) ?></option><?php endforeach; ?>
+          <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $skpdF ? 'selected' : '' ?>><?= e(skpd_label($s)) ?></option><?php endforeach; ?>
         </select></div>
       <?php endif; ?>
       <?php if ($unitOpts && (count($unitOpts) > 1 || $u['role'] === 'superadmin')): ?>

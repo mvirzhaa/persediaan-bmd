@@ -28,7 +28,7 @@ $list = rows("SELECT u.*, uk.nama AS unit_nama, uk.level AS unit_level, p.nama A
               $from WHERE $w
               ORDER BY s.nama, FIELD(u.role,'admin_skpd','admin','operator'), COALESCE(uk.parent_id, uk.id), uk.level, uk.nama, u.slot
               LIMIT {$pg['limit']} OFFSET {$pg['offset']}", $params);
-$skpdList = rows('SELECT id, nama FROM skpd ORDER BY nama');
+$skpdList = rows('SELECT id, kode, nama FROM skpd ORDER BY (kode IS NULL), kode+0, kode, nama');
 
 $pageTitle = 'Pengguna & Login As';
 include BASE_PATH . '/views/header.php';
@@ -45,7 +45,7 @@ include BASE_PATH . '/views/header.php';
     <form class="filters" method="get">
       <input type="hidden" name="page" value="pengguna">
       <div class="field" style="min-width:260px"><label>SKPD</label><select name="skpd"><option value="">Semua SKPD</option>
-        <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $skpdF ? 'selected' : '' ?>><?= e($s['nama']) ?></option><?php endforeach; ?></select></div>
+        <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $skpdF ? 'selected' : '' ?>><?= e(skpd_label($s)) ?></option><?php endforeach; ?></select></div>
       <div class="field"><label>Peran</label><select name="role"><option value="">Semua peran</option>
         <?php foreach (['admin_skpd' => 'Admin SKPD', 'admin_unit' => 'Admin Unit', 'admin_sub' => 'Admin Sub Unit', 'op_unit' => 'Operator Unit', 'op_sub' => 'Operator Sub Unit'] as $k => $v): ?>
           <option value="<?= $k ?>" <?= $roleF === $k ? 'selected' : '' ?>><?= $v ?></option><?php endforeach; ?></select></div>

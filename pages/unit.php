@@ -2,7 +2,7 @@
 defined('BASE_PATH') or exit;
 $u = user();
 if ($u['role'] === 'superadmin') {
-    $skpdList = rows('SELECT id, nama FROM skpd ORDER BY nama');
+    $skpdList = rows('SELECT id, kode, nama FROM skpd ORDER BY (kode IS NULL), kode+0, kode, nama');
     $sid = input_int('skpd', $skpdList ? (int)$skpdList[0]['id'] : 0);
 } else {
     $sid = (int)$u['skpd_id'];
@@ -54,7 +54,7 @@ function akun_badge($x)
     <?php if ($u['role'] === 'superadmin'): ?>
       <form method="get" class="filters"><input type="hidden" name="page" value="unit">
         <div class="field" style="min-width:320px"><select name="skpd" data-autosubmit>
-          <?php foreach ($skpdList as $x): ?><option value="<?= (int)$x['id'] ?>" <?= $x['id'] == $sid ? 'selected' : '' ?>><?= e($x['nama']) ?></option><?php endforeach; ?>
+          <?php foreach ($skpdList as $x): ?><option value="<?= (int)$x['id'] ?>" <?= $x['id'] == $sid ? 'selected' : '' ?>><?= e(skpd_label($x)) ?></option><?php endforeach; ?>
         </select></div></form>
     <?php endif; ?>
     <?php if ($skpd): ?><a class="btn" href="<?= e(url('unit_form', ['skpd' => $sid])) ?>"><?= icon('plus') ?> Tambah Unit</a><?php endif; ?>

@@ -203,6 +203,12 @@ function setting($key, $default = '')
     return (isset($cache[$key]) && $cache[$key] !== '') ? $cache[$key] : $default;
 }
 
+/** Label SKPD untuk dropdown: "01 - Dinas Pendidikan" (urut berdasarkan kode) */
+function skpd_label($s)
+{
+    return (isset($s['kode']) && $s['kode'] !== '' ? $s['kode'] . ' - ' : '') . $s['nama'];
+}
+
 function badge_status($s)
 {
     $map = [

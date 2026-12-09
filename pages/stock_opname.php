@@ -216,7 +216,7 @@ JS;
 // =====================================================================
 $isUnitUser = is_unit_user();
 if ($u['role'] === 'superadmin') {
-    $skpdList = rows('SELECT id, nama FROM skpd ORDER BY nama');
+    $skpdList = rows('SELECT id, kode, nama FROM skpd ORDER BY (kode IS NULL), kode+0, kode, nama');
     $sid = input_int('skpd', $skpdList ? (int)$skpdList[0]['id'] : 0);
 } else {
     $sid = (int)$u['skpd_id'];
@@ -287,7 +287,7 @@ include BASE_PATH . '/views/header.php';
   <?php if ($u['role'] === 'superadmin'): ?>
     <form method="get" class="filters"><input type="hidden" name="page" value="stock_opname">
       <div class="field" style="min-width:320px"><select name="skpd" data-autosubmit>
-        <?php foreach ($skpdList as $x): ?><option value="<?= (int)$x['id'] ?>" <?= $x['id'] == $sid ? 'selected' : '' ?>><?= e($x['nama']) ?></option><?php endforeach; ?>
+        <?php foreach ($skpdList as $x): ?><option value="<?= (int)$x['id'] ?>" <?= $x['id'] == $sid ? 'selected' : '' ?>><?= e(skpd_label($x)) ?></option><?php endforeach; ?>
       </select></div></form>
   <?php endif; ?>
 </div>

@@ -36,7 +36,7 @@ include BASE_PATH . '/views/header.php';
         <?php if ($u['role'] === 'superadmin'): ?>
           <div class="field grow" style="min-width:280px"><label>SKPD</label><select name="skpd">
             <option value="0">— Seluruh SKPD —</option>
-            <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === (int)$f['skpd'] ? 'selected' : '' ?>><?= e(($s['kode'] !== null && $s['kode'] !== '' ? $s['kode'] . ' - ' : '') . $s['nama']) ?></option><?php endforeach; ?>
+            <?php foreach ($skpdList as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === (int)$f['skpd'] ? 'selected' : '' ?>><?= e(skpd_label($s)) ?></option><?php endforeach; ?>
           </select></div>
         <?php endif; ?>
         <div class="field" style="min-width:110px"><label>Tahun</label><select name="tahun"><?php for ($y = (int)date('Y') + 1; $y >= 2020; $y--): ?><option <?= $y === (int)$f['tahun'] ? 'selected' : '' ?>><?= $y ?></option><?php endfor; ?></select></div>
