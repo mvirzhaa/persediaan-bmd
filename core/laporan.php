@@ -40,7 +40,7 @@ function lap_scope($u, $skpdF, $unitF)
         if (!$skpdF) {
             $out['entity'] = 'skpd';
             $out['unit_ids'] = array_map('intval', array_column(rows('SELECT id FROM unit_kerja'), 'id'));
-            foreach (rows('SELECT id, nama FROM skpd ORDER BY (kode IS NULL), kode+0, kode, nama') as $s) $out['entities'][(int)$s['id']] = ['nama' => $s['nama'], 'level' => 'skpd'];
+            foreach (rows('SELECT id, kode, nama FROM skpd ORDER BY (kode IS NULL), kode+0, kode, nama') as $s) $out['entities'][(int)$s['id']] = ['nama' => $s['nama'], 'level' => 'skpd', 'kode' => (string)$s['kode']];
             $out['label'] = 'SELURUH SKPD';
             return $out;
         }
@@ -68,7 +68,7 @@ function lap_scope($u, $skpdF, $unitF)
     }
     foreach ($sel as $x) {
         $out['unit_ids'][] = (int)$x['id'];
-        $out['entities'][(int)$x['id']] = ['nama' => $x['nama'], 'level' => $x['level'], 'parent_id' => $x['parent_id']];
+        $out['entities'][(int)$x['id']] = ['nama' => $x['nama'], 'level' => $x['level'], 'parent_id' => $x['parent_id'], 'kode' => (string)($x['kode'] ?? '')];
     }
     $out['allowed'] = $allowed;
     $out['label'] = $out['unit'] ? $out['unit']['nama'] : ($out['skpd']['nama'] ?? '');

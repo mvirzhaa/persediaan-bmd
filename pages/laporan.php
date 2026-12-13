@@ -140,14 +140,15 @@ function model_rekap($scope, $dari, $sampai, $kodeAll, $semuaKolom, $pemerintah,
     $entLabel = $scope['entity'] === 'skpd' ? 'SKPD' : 'UNIT / SUB UNIT';
     $h1 = [rc('NO.', 's', 1, 3), rc($entLabel, 's', 1, 3)];
     foreach ($g4 as $k => $n) $h1[] = rc(mb_strtoupper(judul($kodeAll[$k]['uraian'] ?? $k)), 's', $n);
+    $h1[] = rc($scope['entity'] === 'skpd' ? 'NO. SKPD' : 'KODE UNIT', 's', 1, 3);
     $h1[] = rc('TOTAL', 's', 1, 3);
     $h2 = []; foreach ($g5 as $k => $n) $h2[] = rc(judul($kodeAll[$k]['uraian'] ?? $k), 's', $n);
     $h3 = []; foreach ($subs as $s) $h3[] = judul($s['uraian']);
-    $h4 = []; for ($i = 1; $i <= $nc + 3; $i++) $h4[] = (string)$i;
+    $h4 = []; for ($i = 1; $i <= $nc + 4; $i++) $h4[] = (string)$i;
     $m = [
         'titles' => [$pemerintah, 'REKAP NILAI PERSEDIAAN', 'PER ' . mb_strtoupper(tgl_indo($sampai))],
         'meta' => $scope['skpd'] ? [['SKPD', $scope['skpd']['nama']]] : [],
-        'cols' => array_merge([5, 40], array_fill(0, $nc, 15), [18]),
+        'cols' => array_merge([5, 40], array_fill(0, $nc, 15), [10, 18]),
         'head' => [$h1, $h2, $h3, $h4],
         'body' => [], 'landscape' => true, 'matrix' => true, 'ttd' => $ttd,
     ];
@@ -161,12 +162,14 @@ function model_rekap($scope, $dari, $sampai, $kodeAll, $semuaKolom, $pemerintah,
             $cells[] = rc($v ?: '', 'n');
             $colTot[$i] += $v; $rt += $v;
         }
+        $cells[] = rc($ent['kode'] ?? '', 'c');
         $cells[] = rc($rt, 'n');
         $grand += $rt;
         $m['body'][] = ['cells' => $cells];
     }
     $cells = [rc('JUMLAH', 's', 2)];
     foreach ($colTot as $v) $cells[] = rc($v, 'n');
+    $cells[] = rc('', 'c');
     $cells[] = rc($grand, 'n');
     $m['body'][] = ['cls' => 't', 'cells' => $cells];
     return $m;
